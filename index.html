@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Chat UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+
+<div id="welcome-screen" class="screen-card active">
+<h2>Welcome</h2>
+<p>Select an option</p>
+
+<button class="btn primary-btn" onclick="showScreen('login-screen')">Login</button>
+<button class="btn secondary-btn" onclick="showScreen('register-screen')">Register</button>
+</div>
+
+
+<div id="login-screen" class="screen-card">
+
+<h2>Login</h2>
+
+<form onsubmit="event.preventDefault(); showScreen('chat-screen');">
+
+<div class="input-group">
+<label>Email or Username</label>
+<input type="text" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" required>
+</div>
+
+<button class="btn primary-btn">Login</button>
+
+</form>
+
+<div class="links">
+<p>Don't have account? 
+<a onclick="showScreen('register-screen')">Sign Up</a>
+</p>
+</div>
+
+</div>
+
+
+<div id="register-screen" class="screen-card">
+
+<h2>Sign Up</h2>
+
+<form onsubmit="event.preventDefault(); showScreen('otp-screen');">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" required>
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="text" required>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="text" required>
+</div>
+
+<button class="btn primary-btn">Send OTP</button>
+
+</form>
+
+<div class="links">
+<p>Already have account?
+<a onclick="showScreen('login-screen')">Login</a>
+</p>
+</div>
+
+</div>
+
+
+<div id="otp-screen" class="screen-card">
+
+<h2>Verify OTP</h2>
+<p>Enter the 4-digit code</p>
+
+<form onsubmit="event.preventDefault(); showScreen('chat-screen');">
+
+<div class="otp-group">
+<input type="text" class="otp-input" maxlength="1" required>
+<input type="text" class="otp-input" maxlength="1" required>
+<input type="text" class="otp-input" maxlength="1" required>
+<input type="text" class="otp-input" maxlength="1" required>
+</div>
+
+<button class="btn primary-btn">Verify</button>
+
+</form>
+
+</div>
+
+
+<div id="chat-screen" class="screen-card">
+
+<div class="chat-header">
+<h3>ChatApp</h3>
+<img src="https://i.pravatar.cc/40" class="profile-icon">
+</div>
+
+<div class="search-box">
+<input type="text" placeholder="Search chats or contacts">
+</div>
+
+<div class="chat-list">
+
+<div class="chat-item">
+<img src="https://i.pravatar.cc/50?img=1" class="chat-avatar">
+<div class="chat-info">
+<h4>Rahul</h4>
+<p>Hey, are you coming today?</p>
+</div>
+<span class="chat-time">10:45 AM</span>
+</div>
+
+<div class="chat-item">
+<img src="https://i.pravatar.cc/50?img=2" class="chat-avatar">
+<div class="chat-info">
+<h4>Anjali</h4>
+<p>Let's complete the project.</p>
+</div>
+<span class="chat-time">09:30 AM</span>
+</div>
+
+<div class="chat-item">
+<img src="https://i.pravatar.cc/50?img=3" class="chat-avatar">
+<div class="chat-info">
+<h4>Kiran</h4>
+<p>Meeting at 5 PM</p>
+</div>
+<span class="chat-time">Yesterday</span>
+</div>
+
+<div class="chat-item">
+<img src="https://i.pravatar.cc/50?img=4" class="chat-avatar">
+<div class="chat-info">
+<h4>Venkatesh</h4>
+<p>Send me the document</p>
+</div>
+<span class="chat-time">Mon</span>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
